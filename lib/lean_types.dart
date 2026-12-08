@@ -55,7 +55,6 @@ enum LeanMethods {
   createBeneficiary,
   createPaymentSource,
   updatePaymentSource,
-  verifyAddress,
   authorizeConsent,
   checkout,
   manageConsents,

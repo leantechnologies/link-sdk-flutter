@@ -1,3 +1,7 @@
+## 3.1.0
+
+- **Breaking:** Removed the `verifyAddress` method and the `Lean.verifyAddress` widget constructor. The Verify Address flow has been sunset.
+
 ## 3.0.19
 
 - Add `consentId` and `consentType` as optional parameters to the `manageConsents` method.

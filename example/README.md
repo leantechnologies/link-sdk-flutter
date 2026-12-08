@@ -12,7 +12,6 @@ The example app provides a comprehensive demonstration of the Lean SDK Flutter i
 - **Create Payment Sources** for initiating payments
 - **Update Payment Sources** to modify existing sources
 - **Pay** with configurable payment intents
-- **Verify Address** using bank account data
 - **Authorize Consent** for account access
 - **Checkout** with a streamlined payment flow
 - **Manage Consents** to view and control account consents
@@ -238,20 +237,7 @@ Initiates a payment using a payment intent.
 - Success Redirect URL
 - Risk Details
 
-### 7. Verify Address
-
-Verifies a customer's address using their bank account data.
-
-**Required Parameters:**
-- Application Token
-- Customer ID
-- Customer Name
-- Permissions
-
-**Optional Parameters:**
-- Access Token
-
-### 8. Authorize Consent
+### 7. Authorize Consent
 
 Authorizes consent for account access with custom redirect URLs.
 
@@ -269,7 +255,7 @@ Authorizes consent for account access with custom redirect URLs.
 - Allow Payment Source Change
 - Risk Details
 
-### 9. Checkout
+### 8. Checkout
 
 Initiates a streamlined checkout payment flow.
 
@@ -287,7 +273,7 @@ Initiates a streamlined checkout payment flow.
 - Allow Payment Source Change
 - Risk Details
 
-### 10. Manage Consents
+### 9. Manage Consents
 
 Displays and manages a customer's existing consents.
 
@@ -300,7 +286,7 @@ Displays and manages a customer's existing consents.
 - Consent ID
 - Consent Type
 
-### 11. Capture Redirect
+### 10. Capture Redirect
 
 Handles post-authentication redirects after a consent flow.
 

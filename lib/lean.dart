@@ -55,7 +55,7 @@ class LeanSDK {
       "platform": "mobile",
       "sdk": "flutter",
       "os": Platform.operatingSystem.toString(),
-      "sdk_version": '3.0.19', // @todo: get this dynamically from pubspec.yaml
+      "sdk_version": '3.1.0', // @todo: get this dynamically from pubspec.yaml
       "is_version_pinned": _version != "latest"
     };
 
@@ -399,34 +399,6 @@ class LeanSDK {
     );
 
     initializationURL = _addRiskDetailsToUrl(initializationURL, riskDetails);
-
-    return initializationURL;
-  }
-
-  verifyAddress({
-    required String customerId,
-    required String customerName,
-    required List<LeanPermissions> permissions,
-    String? accessToken,
-    String? destinationAlias,
-    String? destinationAvatar,
-  }) {
-    String permissionsParams = _convertPermissionsToURLString(permissions);
-    String customizationParams = _convertCustomizationToURLString();
-
-    var initializationURL =
-        "$_getBaseUrl&method=${LeanMethods.verifyAddress.name}&${Params.customer_id.name}=$customerId&${Params.customer_name.name}=$customerName$permissionsParams$customizationParams";
-
-    final optionalParams = {
-      Params.access_token.name: accessToken,
-      Params.destination_alias.name: destinationAlias,
-      Params.destination_avatar.name: destinationAvatar,
-    };
-
-    initializationURL = _appendOptionalConfigToURLParams(
-      initializationURL,
-      optionalParams,
-    );
 
     return initializationURL;
   }
