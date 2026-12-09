@@ -313,47 +313,6 @@ class Lean extends StatefulWidget {
         initializationUrl = '',
         paymentDestinationId = null;
 
-  const Lean.verifyAddress({
-    super.key,
-    required this.appToken,
-    required this.customerId,
-    required this.customerName,
-    required this.permissions,
-    this.callback,
-    this.accessToken,
-    this.customization,
-    this.actionCancelled,
-    this.isSandbox = true,
-    this.showLogs = false,
-    this.version = 'latest',
-    this.env = 'production',
-    this.country = LeanCountry.ae,
-    this.language = LeanLanguage.en,
-    this.destinationAlias,
-    this.destinationAvatar,
-  })  : _method = LeanMethods.verifyAddress,
-        allowPaymentSourceChange = null,
-        accessTo = null,
-        accessFrom = null,
-        bankIdentifier = null,
-        failRedirectUrl = null,
-        successRedirectUrl = null,
-        paymentDestinationId = null,
-        accountId = null,
-        reconnectId = null,
-        consentId = null,
-        consentType = null,
-        showBalances = null,
-        paymentSourceId = null,
-        paymentIntentId = null,
-        customerMetadata = null,
-        showConsentExplanation = null,
-        consentAttemptId = null,
-        granularStatusCode = null,
-        statusAdditionalInfo = null,
-        riskDetails = null,
-        initializationUrl = '';
-
   const Lean.authorizeConsent({
     super.key,
     required this.appToken,
@@ -616,16 +575,6 @@ class _LeanState extends State<Lean> {
         destinationAvatar: widget.destinationAvatar);
   }
 
-  String get _verifyAddress {
-    return _leanSdk.verifyAddress(
-        customerId: widget.customerId!,
-        customerName: widget.customerName!,
-        permissions: widget.permissions!,
-        accessToken: widget.accessToken,
-        destinationAlias: widget.destinationAlias,
-        destinationAvatar: widget.destinationAvatar);
-  }
-
   String get _authorizeConsent {
     return _leanSdk.authorizeConsent(
         customerId: widget.customerId!,
@@ -685,8 +634,6 @@ class _LeanState extends State<Lean> {
         return _updatePaymentSource;
       case LeanMethods.pay:
         return _pay;
-      case LeanMethods.verifyAddress:
-        return _verifyAddress;
       case LeanMethods.authorizeConsent:
         return _authorizeConsent;
       case LeanMethods.checkout:
